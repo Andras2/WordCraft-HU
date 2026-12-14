@@ -58,6 +58,17 @@ impl WordApp {
         rt.updater = Updater::new(&crate::UPDATE_APP, env!("CARGO_PKG_VERSION")).with_translator(translate).with_source(refused_check());
     }
 
+    /// The Hungarian distribution is maintained separately from upstream releases.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn use_hu_distribution_updates(&mut self) {
+        let rt = &mut self.updates_rt;
+        rt.startup_check = false;
+        let why = "A WordCraft HU frissítéseit a saját GitHub-kiadásokból telepítse. / Install updates from the WordCraft HU releases.".to_string();
+        rt.updater = Updater::new(&crate::UPDATE_APP, env!("CARGO_PKG_VERSION"))
+            .with_translator(translate)
+            .with_source(std::sync::Arc::new(move || Err(why.clone().into())));
+    }
+
     /// The Nightly channel's rule: ArtCraft Launcher installs and replaces the nightly build, so
     /// this window never checks for, offers or starts one. Nightly-only text is English: it is not
     /// one of the stable catalogs' strings.

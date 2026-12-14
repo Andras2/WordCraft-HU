@@ -5,9 +5,9 @@
 //! one entry at a time, and a missing translation never fails a build, a test or a release.
 //!
 //! The catalogs live in [storytold/craft-i18n](https://github.com/storytold/craft-i18n)
-//! (`locales/<locale>/common.tsv` and `wordcraft.tsv`), not in this repository. `build.rs` embeds
+//! (`locales/<locale>/common.tsv` and `wordcraft.tsv`). `build.rs` embeds
 //! them from `CRAFT_I18N_DIR` (CI and releases check out the SHA in `craft-i18n.rev`); without it
-//! the build is English only. Lookup, fallback (`pt-br` → `pt` → English, app rows over shared
+//! the build still includes the local Hungarian catalog. Lookup, fallback (`pt-br` → `pt` → English, app rows over shared
 //! ones), plurals, language names and locale matching are the `craft-i18n` crate's (craft-libs).
 //!
 //! The `language` setting is `auto` by default: the UI follows the operating system's language
@@ -314,6 +314,11 @@ fn detect_system_lang() -> Lang {
     // macOS preferred languages, `LC_ALL`/`LC_MESSAGES`/`LANG` on Unix, the browser on the web).
     if let Some(l) = std::env::var("WORDCRAFT_LANGUAGE").ok().and_then(|v| lang_from_tag(&v)) {
         return l;
+    }
+    if option_env!("WORDCRAFT_HU_DISTRIBUTION") == Some("1") {
+        if let Some(hu) = lang_from_tag("hu") {
+            return hu;
+        }
     }
     let tags: Vec<String> = sys_locale::get_locales().take(16).collect();
     first_supported(tags.iter().map(String::as_str)).unwrap_or(Lang::EN)

@@ -52,6 +52,11 @@ copy_docs() {
   for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE COPYRIGHT NOTICE ATTRIBUTION.md; do
     if [[ -f "$ROOT/$f" ]]; then cp "$ROOT/$f" "$dest/"; fi
   done
+  if [[ -d "$ROOT/crates/ui-egui/i18n-hu" ]]; then
+    for f in ATTRIBUTION.md LICENSE-MIT LICENSE-APACHE; do
+      cp "$ROOT/crates/ui-egui/i18n-hu/$f" "$dest/I18N-$f"
+    done
+  fi
   copy_font_licences "$dest"
   return 0
 }

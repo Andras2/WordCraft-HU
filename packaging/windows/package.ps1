@@ -116,6 +116,12 @@ $AppNotices = Join-Path $Stage 'app-notices'
 New-Item -ItemType Directory -Force -Path $AppNotices | Out-Null
 Copy-Item -LiteralPath (Join-Path $Root 'NOTICE'), (Join-Path $Root 'ATTRIBUTION.md') -Destination $AppNotices
 
+# Preserve the Hungarian catalog attribution and licences.
+# The portable archive carries them too; the MSI notices directory is packaged below.
+foreach ($f in 'ATTRIBUTION.md', 'LICENSE-MIT', 'LICENSE-APACHE') {
+  Copy-Item -LiteralPath (Join-Path $Root "crates/ui-egui/i18n-hu/$f") -Destination (Join-Path $AppNotices "I18N-$f")
+}
+
 # ---- font notices for the MSI ------------------------------------------------------------------
 # The portable ZIP already carries these notices; stage the complete files before MSI creation too.
 $Docs = Join-Path $Stage 'font-licences'
@@ -188,6 +194,9 @@ Copy-Item (Join-Path $Stage '*.exe') $Portable
 foreach ($f in 'README.md', 'LICENSE', 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE', 'ATTRIBUTION.md') {
   $p = Join-Path $Root $f
   if (Test-Path $p) { Copy-Item $p $Portable }
+}
+foreach ($f in 'ATTRIBUTION.md', 'LICENSE-MIT', 'LICENSE-APACHE') {
+  Copy-Item -LiteralPath (Join-Path $Root "crates/ui-egui/i18n-hu/$f") -Destination (Join-Path $Portable "I18N-$f")
 }
 # Builds made with craft-fonts (CRAFT_FONTS_DIR) embed its fonts: ship their licences.
 if ($env:CRAFT_FONTS_DIR) {

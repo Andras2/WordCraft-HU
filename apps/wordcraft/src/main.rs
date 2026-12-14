@@ -651,7 +651,8 @@ fn main() -> eframe::Result {
     // Windows: the update helper is a copy of this program started with `--finish-update`.
     // A Nightly never updates itself: the Launcher owns its updates.
     #[cfg(windows)]
-    if !launch_profile::current().is_nightly()
+    if option_env!("WORDCRAFT_HU_DISTRIBUTION") != Some("1")
+        && !launch_profile::current().is_nightly()
         && let Some(result) = craft::update::self_update::finish(&wordcraft_ui_egui::UPDATE_APP, &arguments)
     {
         std::process::exit(i32::from(result.is_err()));
@@ -950,7 +951,9 @@ fn main() -> eframe::Result {
         if std::env::var("WORDCRAFT_FILE_DIALOG").is_ok_and(|v| v.trim().eq_ignore_ascii_case("builtin")) {
             app = app.with_fallback_chooser(true);
         }
-        if nightly {
+        if option_env!("WORDCRAFT_HU_DISTRIBUTION") == Some("1") {
+            app.use_hu_distribution_updates();
+        } else if nightly {
             // The Launcher installs Nightly; Help › Check for Updates says so instead.
             app.use_launcher_updates();
         } else {

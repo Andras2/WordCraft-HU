@@ -1,3 +1,15 @@
+# WordCraft HU – magyar kiadás
+
+A [WordCraft](https://github.com/storytold/wordcraft) nem hivatalos, magyarított kiadása. Az eredeti fejlesztők és fordítók jóváírása, valamint a MIT / Apache-2.0 licencek változatlanul megmaradnak.
+
+A magyar kezelőfelület kiegészített katalógusa a `crates/ui-egui/i18n-hu` mappában található. A HU build automatikus felületnyelve magyar, a beállításokban más nyelv is választható. A hivatalos önfrissítő helyett az itteni GitHub Releases kiadásokat kell telepíteni.
+
+A `hu-v*` Git-címke indítja a Windows x64 (MSI, ZIP) és Linux amd64 (DEB, TAR.GZ) fordítást. Az eredeti programverzió megmarad. A Windows-telepítő nincs aláírva. A CI nem futtat Rust regressziós teszteket; az eredeti csomagolási ellenőrzések megmaradnak.
+
+Linuxon a natív csomag rendszerszintű; az azonos alkalmazásazonosítójú eredeti Flatpak példányokat minden felhasználói profilból el kell távolítani a párhuzamos indítók elkerülésére. A DEB és MSI az eredeti alkalmazás telepítési azonosítóit használja, ezért ne telepítse őket egymás mellé. A program dokumentumkezelése és a fordítási katalógus nem változik ebben a csomagolási lépésben.
+
+---
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>
